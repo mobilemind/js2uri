@@ -55,5 +55,5 @@
     "audit:fix": "npm audit fix --omit=dev",
     "test": "node --test test/js2uri*.js"
   },
-  "version": "1.19.1"
+  "version": "1.19.2"
 }

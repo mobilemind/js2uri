@@ -27,6 +27,9 @@ use the grunt plugin. Tests use the Node.js built-in test runner.
 
 **Current Version:** Requires Node.js >=22.23.0 and npm >=11.5.1
 
+Version 1.19.2 CI and documentation updates only; no code or requirement
+changes
+
 Version 1.19.1 Bumps node 22 & version, updates lockfile, set CI to use
 node 22/24/26
 
@@ -238,6 +241,11 @@ style. Add unit tests for any new or changed functionality. Lint and test the
 code.
 
 ## Release History
+
+1.19.2: pin GitHub Actions to commit SHAs, fail CI and publishing on
+`npm audit` findings, retry the post-publish registry check, update the
+security policy, take release notes from `CHANGELOG.md`; no code or
+requirement changes
 
 1.19.1: require node >=22.23.0, loosen grunt peerDependency to `>=1.6.3 <2.`,
 remove minimatch override, streamline CI/CD
