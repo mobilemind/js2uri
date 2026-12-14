@@ -89,6 +89,7 @@ The `main` branch has these rules:
 - These checks must pass on a branch that is up to date with `main`:
   - `Analyze (javascript)`: CodeQL security analysis
   - `Lint Code Base`: code quality and style checks
+  - `CI Tests Complete`: build and test across Node.js versions
 - Code quality errors block merging.
 
 Administrators can bypass these rules, including by pushing directly to
