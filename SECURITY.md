@@ -62,8 +62,8 @@ To correct a bad release, publish a new patch version.
 
 ### Code Integrity
 
-- **Signed Commits:** All commits to the main branch must be GPG signed
-- **Code Review:** All changes require review and approval before merging (via CODEOWNERS)
+- **Signed Commits:** Commits to the main branch must be signed
+- **Code Review:** Changes go through a pull request (see the branch rules)
 - **Dependencies:** Zero production dependencies eliminate dependency
   vulnerabilities
 - **Dependency Monitoring:** Dependabot monitors for future dependency issues
@@ -81,38 +81,30 @@ To correct a bad release, publish a new patch version.
 
 ## Branch Protection Rules
 
-The main branch has the following protections enabled:
+The `main` branch has these rules:
 
-### Required Checks
+- Changes go through a pull request. No approving review is required, because
+  the project has a single maintainer.
+- Commits must have verified signatures.
+- These checks must pass on a branch that is up to date with `main`:
+  - `Analyze (javascript)`: CodeQL security analysis
+  - `Lint Code Base`: code quality and style checks
+- Code quality errors block merging.
 
-- **Pull Request Reviews:** One CODEOWNERS approval required
-- **Dismiss Stale Reviews:** Approvals dismissed on new commits
-- **Status Checks Must Pass:**
-  - CodeQL security analysis
-  - Node.js 22.x build
-  - Code linting
-
-### Commit Requirements
-
-- **GPG-Signed Commits:** Mandatory for all commits
-- **Linear History:** Merge commits prevented to maintain clean history
-
-### Branch Restrictions
-
-- **Admin Enforcement:** Branch protection rules apply equally to admins
-- **Force Push Protection:** Force pushes disabled
-- **Deletion Protection:** Branch deletions disabled
+Administrators can bypass these rules, including by pushing directly to
+`main`, force pushing, or deleting the branch.
 
 ## Repository Security Features
 
 The following GitHub security features are enabled:
 
-- **Vulnerability Alerts:** Dependabot alerts for known vulnerabilities
-- **Automated Security Updates:** Dependabot automatically creates PRs for
-  security fixes
-- **Secret Scanning:** Detects exposed credentials and tokens
-- **Push Protection:** Blocks commits containing secrets
-- **Private Vulnerability Reporting:** Via GitHub Security Advisories
+- **Dependabot:** alerts and security update pull requests
+- **Secret scanning:** with push protection
+- **Private vulnerability reporting:** via GitHub Security Advisories
+- **Immutable releases:** published release assets and tags cannot be changed
+- **Tag rules:** version tags cannot be moved or deleted, with no bypass
+- **Actions:** only selected actions, pinned to full commit SHAs
+- **Actions token:** read-only by default, and cannot approve pull requests
 
 ### Workflow Permissions
 
@@ -135,7 +127,7 @@ npm view js2uri@<version> dependencies
 ```
 
 Each release includes:
-- GPG-signed commits and tags
+- Signed commits
 - npm provenance attestation for build transparency
 - **Zero production dependencies** (no supply chain to audit)
 - Security audit results from CI pipeline
