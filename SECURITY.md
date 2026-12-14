@@ -55,6 +55,11 @@ When reporting a vulnerability, please include:
   - **Zero Dependencies:** No supply chain to audit - eliminates transitive
     dependency vulnerabilities
 
+### Releases
+
+Published releases are immutable, and version tags cannot be moved or deleted.
+To correct a bad release, publish a new patch version.
+
 ### Code Integrity
 
 - **Signed Commits:** All commits to the main branch must be GPG signed
