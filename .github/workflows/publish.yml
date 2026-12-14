@@ -52,15 +52,8 @@ jobs:
         run: npm test
 
       - name: "Security audit"
-        run: |
-          # This package has ZERO production dependencies
-          # Any vulnerabilities are in peerDependencies (grunt's js-yaml issue)
-          # which are user's responsibility, not ours
-          npm audit --omit=dev --audit-level=moderate || {
-            echo "⚠️  Audit found vulnerabilities in peerDependencies (expected: grunt's js-yaml)"
-            echo "    This package has ZERO production dependencies - these are not our issues"
-            exit 0
-          }
+        # Includes peer dependencies (grunt); any finding at this level stops the publish
+        run: npm audit --omit=dev --audit-level=moderate
 
       - name: "Verify package contents"
         run: npm pack --dry-run
