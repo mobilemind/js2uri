@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fail CI and publishing when `npm audit` reports findings
 - Retry the post-publish npm registry check instead of waiting a fixed time
 - Update `SECURITY.md`: immutable releases, tag rules, and branch protection
+- Take GitHub release notes from `CHANGELOG.md` instead of the commit log
 
 ## 1.19.1
 

@@ -244,7 +244,8 @@ code.
 
 1.19.2: pin GitHub Actions to commit SHAs, fail CI and publishing on
 `npm audit` findings, retry the post-publish registry check, update the
-security policy; no code or requirement changes
+security policy, take release notes from `CHANGELOG.md`; no code or
+requirement changes
 
 1.19.1: require node >=22.23.0, loosen grunt peerDependency to `>=1.6.3 <2.`,
 remove minimatch override, streamline CI/CD

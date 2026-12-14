@@ -75,26 +75,28 @@ jobs:
           fi
           echo "✓ Version matches release tag"
 
+      - name: "Extract release notes from CHANGELOG.md"
+        # Runs before publishing so a missing entry stops the release
+        run: |
+          PACKAGE_VERSION="$(node -p "require('./package.json').version")"
+          awk -v heading="## $PACKAGE_VERSION" \
+            '$0 == heading { found = 1; next } /^## / { found = 0 } found' \
+            CHANGELOG.md > "$RUNNER_TEMP/changes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/changes.md"; then
+            echo "❌ CHANGELOG.md has no notes under '## $PACKAGE_VERSION'"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/changes.md"
+
       - name: "Generate and update release notes"
         if: github.event_name == 'release'
         run: |
           TAG_VERSION="${GITHUB_REF#refs/tags/}"
-          PREV_TAG=$(git describe --abbrev=0 --tags "${TAG_VERSION}^" 2>/dev/null || echo "")
 
           {
-            if [ -n "$PREV_TAG" ]; then
-              echo "## What's Changed"
-              echo ""
-              git log --pretty=format:"- %s (%h)" "$PREV_TAG..HEAD"
-              echo ""
-              echo ""
-            else
-              echo "## Release $TAG_VERSION"
-              echo ""
-              echo "Initial release"
-              echo ""
-            fi
-
+            echo "## What's Changed"
+            cat "$RUNNER_TEMP/changes.md"
+            echo ""
             echo "## Verification"
             echo ""
             echo "This release includes:"
