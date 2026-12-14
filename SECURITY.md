@@ -83,8 +83,7 @@ To correct a bad release, publish a new patch version.
 
 The `main` branch has these rules:
 
-- Changes go through a pull request. No approving review is required, because
-  the project has a single maintainer.
+- Changes go through a pull request with one approving review from a code owner.
 - Commits must have verified signatures.
 - These checks must pass on a branch that is up to date with `main`:
   - `Analyze (javascript)`: CodeQL security analysis
@@ -92,8 +91,8 @@ The `main` branch has these rules:
   - `CI Tests Complete`: build and test across Node.js versions
 - Code quality errors block merging.
 
-Administrators can bypass these rules, including by pushing directly to
-`main`, force pushing, or deleting the branch.
+The project has a single maintainer, so administrators can bypass these rules,
+but only when merging a pull request, not by pushing directly to `main`.
 
 ## Repository Security Features
 
