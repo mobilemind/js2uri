@@ -27,7 +27,7 @@ jobs:
   publish:
     name: "Publish to npm via Trusted Publishing"
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     # Only run on main branch to prevent accidental publishes from forks
     if: github.repository == 'mobilemind/js2uri' && (github.event_name == 'release' || github.event_name == 'workflow_dispatch')
@@ -139,11 +139,11 @@ jobs:
           i=0
           until npm view "js2uri@$PACKAGE_VERSION" version; do
             i=$((i + 1))
-            if [ "$i" -ge 10 ]; then
+            if [ "$i" -ge 40 ]; then
               echo "❌ js2uri@$PACKAGE_VERSION not visible on npm after $i attempts"
               exit 1
             fi
-            echo "Not visible yet, retrying in 15 seconds (attempt $i of 10)..."
+            echo "Not visible yet, retrying in 15 seconds (attempt $i of 40)..."
             sleep 15
           done
 

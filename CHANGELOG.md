@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- Wait about 10 minutes, up from 2.5, for npm to list a newly published version
+
 ## 1.19.2
 
 - No changes to code, dependencies, or Node.js/npm requirements
